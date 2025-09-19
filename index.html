@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Message Table with Effects</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #f2f2f2;
+            cursor: pointer;
+        }
+        
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .glow {
+            animation: glowEffect 2s ease-in-out;
+        }
+        
+        @keyframes glowEffect {
+            0%, 100% { 
+                box-shadow: 0 0 5px #ff0000, 0 0 10px #ff0000;
+                color: #ff0000;
+            }
+            25% { 
+                box-shadow: 0 0 15px #00ff00, 0 0 30px #00ff00;
+                color: #00ff00;
+            }
+            50% { 
+                box-shadow: 0 0 20px #0000ff, 0 0 40px #0000ff;
+                color: #0000ff;
+            }
+            75% { 
+                box-shadow: 0 0 25px #ffff00, 0 0 50px #ffff00;
+                color: #ffff00;
+            }
+        }
+        
+        .image-container {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hidden-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 10;
+        }
+        
+        .showing {
+            opacity: 1 !important;
+        }
+    </style>
+</head>
+<body>
+    <h1>Message Log</h1>
+    
+    <table id="messageTable">
+        <thead>
+            <tr>
+                <th>Date/Time</th>
+                <th>Message</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Messages will be populated here -->
+        </tbody>
+    </table>
+
+    <script>
+        // Message data parsed from your input
+        const messages = [
+            { datetime: "Jun 21, 2025, 11:25 PM", message: "Hindi na kita mahal" },
+            { datetime: "Jun 21, 2025, 11:25 PM", message: "Hanap nako Ng iba" },
+            { datetime: "Jun 21, 2025, 11:25 PM", message: "Kapag Ex na wag na balikan" },
+            { datetime: "Jun 21, 2025, 11:25 PM", message: "Move on ka na Kasi" },
+            { datetime: "Jun 21, 2025, 11:25 PM", message: "Hindi na kita mahal" },
+            { datetime: "Jun 21, 2025, 11:25 PM", message: "May iba na akong Mahal" },
+            { datetime: "Jun 21, 2025, 11:25 PM", message: "Burado ka na" },
+            { datetime: "Jun 21, 2025, 11:25 PM", message: "Move on ka na Kasi" },
+            { datetime: "Jun 21, 2025, 11:25 PM", message: "Burado na SI ex" },
+            { datetime: "Jun 21, 2025, 11:25 PM", message: "May iba pa namang cards" },
+            { datetime: "Jun 21, 2025, 11:25 PM", message: "Hindi na sina ex" },
+            { datetime: "Jun 21, 2025, 11:25 PM", message: "Sir third party na mahal ko" },
+            { datetime: "Jun 21, 2025, 11:25 PM", message: "Hindi na kita mahal ex" },
+            { datetime: "Jun 21, 2025, 11:25 PM", message: "Mahal ko sina third wheel" },
+            { datetime: "Jun 21, 2025, 11:25 PM", message: "Hindi na Ikaw" },
+            { datetime: "Jun 21, 2025, 11:25 PM", message: "May someone else pa naman Dyan e" },
+            { datetime: "Jun 22, 2025, 8:59 AM", message: "hindi na kita mahal" },
+            { datetime: "Jun 22, 2025, 8:59 AM", message: "kaya ayoko na sayo" },
+{ datetime: "Jun 22, 2025, 11:46 AM", message: "problema mo nayun" },
+            { datetime: "Jun 22, 2025, 11:46 AM", message: "hindi ko na problema yun" },
+            { datetime: "Jun 22, 2025, 11:46 AM", message: "magchecheat ako" },
+            { datetime: "Jun 22, 2025, 11:46 AM", message: "edi magcheat ka kung gusto mo" },
+            { datetime: "Jun 22, 2025, 11:46 AM", message: "nagseselos ka ba" },
+            { datetime: "Jun 22, 2025, 11:46 AM", message: "hindi na kita mahal" },
+            { datetime: "Jun 22, 2025, 11:46 AM", message: "wala kang tiwala sakin" },
+            { datetime: "Jun 22, 2025, 11:46 AM", message: "bahala ka sa buhay" },
+            { datetime: "Jun 22, 2025, 11:46 AM", message: "hindi kita mahal" },
+            { datetime: "Jun 22, 2025, 11:46 AM", message: "kaya gayuma ka lang sa trashcan" },
+            { datetime: "Jun 22, 2025, 11:46 AM", message: "gusto ko makipagbreak" },
+            { datetime: "Jun 22, 2025, 11:46 AM", message: "edi makipagbreak ka sa mukha mong may third party" },
+            { datetime: "Jun 22, 2025, 11:46 AM", message: "mahal ko sina third wheel" },
+            { datetime: "Jun 22, 2025, 11:46 AM", message: "wala akong pakielam kayna ex na may iba na" },
+            { datetime: "Jun 22, 2025, 11:46 AM", message: "love triangle ako sayo" },
+            { datetime: "Jun 22, 2025, 11:46 AM", message: "kaya hindi ko na mahal sina ex" },
+            { datetime: "Jun 22, 2025, 11:46 AM", message: "tinapon mo na love letters ko" },
+            { datetime: "Jun 22, 2025, 11:46 AM", message: "gagawin kitang tanga matagal ko ng sinira yun sayo" },
+            { datetime: "Jun 22, 2025, 11:46 AM", message: "iwan na si ex bigamy hanap ko si polygamy" }
+        ];
+
+        // Populate table
+        const tableBody = document.querySelector('#messageTable tbody');
+        messages.forEach(msg => {
+            const row = document.createElement('tr');
+            
+            const dateTimeCell = document.createElement('td');
+            dateTimeCell.textContent = msg.datetime;
+            dateTimeCell.className = 'date-cell';
+            
+            const messageCell = document.createElement('td');
+            messageCell.textContent = msg.message;
+            messageCell.className = 'message-cell';
+            
+            row.appendChild(dateTimeCell);
+            row.appendChild(messageCell);
+            tableBody.appendChild(row);
+        });
+
+        // Add click handlers
+        document.querySelectorAll('.date-cell, .message-cell').forEach(cell => {
+            cell.addEventListener('click', function(e) {
+                // Show image
+                const img = document.createElement('img');
+                img.src = `https://picsum.photos/seed/${Math.random().toString(36).substring(7)}/150/150.jpg`;
+                img.alt = 'Random Image';
+                img.style.position = 'fixed';
+                img.style.top = '50%';
+                img.style.left = '50%';
+                img.style.transform = 'translate(-50%, -50%)';
+                img.style.zIndex = '1000';
+                img.style.borderRadius = '8px';
+                img.style.boxShadow = '0 0 20px rgba(0,0,0,0.5)';
+                
+                document.body.appendChild(img);
+                
+                // Remove image after 2 seconds
+                setTimeout(() => {
+                    document.body.removeChild(img);
+                }, 2000);
+                
+                // Apply glow effect
+                this.classList.add('glow');
+                
+                // Remove glow effect after 2 seconds
+                setTimeout(() => {
+                    this.classList.remove('glow');
+                }, 2000);
+                
+                // Speak the message
+                if ('speechSynthesis' in window) {
+                    const utterance = new SpeechSynthesisUtterance(this.textContent);
+                    utterance.lang = 'tl-PH'; // Tagalog language
+                    utterance.rate = 1.2;
+                    utterance.pitch = 1.0;
+                    
+                    // Try to use a female voice if available
+                    const voices = speechSynthesis.getVoices();
+                    const femaleVoice = voices.find(voice => voice.name.includes('Female'));
+                    if (femaleVoice) {
+                        utterance.voice = femaleVoice;
+                    }
+                    
+                    speechSynthesis.speak(utterance);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
